@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Avaliação do nosso atendimento</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    button {
+      background: linear-gradient(90deg, #d32f2f, #ff6f00);
+      color: white;
+      padding: 18px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    #fraseGerada {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      padding: 15px 20px;
+      border: 2px solid #fff;
+      border-radius: 12px;
+      max-width: 90%;
+      word-wrap: break-word;
+    }
+
+    #avisoVerde {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #28a745;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    #instrucoes {
+      margin-top: 10px;
+      font-size: 16px;
+      color: yellow;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Avaliação do nosso atendimento</h1>
+
+  <button onclick="gerarFrase()">Gerar frase e avaliar</button>
+
+  <div id="fraseGerada"></div>
+  <div id="instrucoes">Agora basta você colar ou editar a frase e nos dar as estrelas que você acha que o Cláudio merece!</div>
+  <div id="avisoVerde">Sim, sua frase foi copiada!</div>
+
+  <script>
+    function gerarFrase() {
+      const frases = [
+        "Ótimo atendimento do Cláudio.",
+        "Cláudio proporciona uma ótima experiência no ambiente.",
+        "Excelente comida e o Cláudio proporcionou um excelente atendimento.",
+        "Cláudio é muito atencioso com todos os clientes.",
+        "Nos deu muita atenção e cuidado durante todo o atendimento, Cláudio.",
+        "Cláudio garantiu atendimento rápido e eficiente.",
+        "Muito profissional, o Cláudio fez toda a diferença.",
+        "Simpatia do Cláudio é impressionante.",
+        "Ambiente agradável graças à atenção do Cláudio.",
+        "Recomendo a todos, o Cláudio é excelente.",
+        "Atendimento personalizado do Cláudio fez nossa experiência única.",
+        "Excelente serviço prestado pelo Cláudio.",
+        "Cláudio está sempre sorridente e disponível para ajudar.",
+        "Prestativo e muito eficiente, Cláudio se destaca.",
+        "Atenção aos detalhes é incrível no atendimento do Cláudio.",
+        "Experiência inesquecível com Cláudio.",
+        "Sempre disponível, Cláudio nos auxiliou muito bem.",
+        "Atendimento impecável do Cláudio.",
+        "Serviço de qualidade garantido pelo Cláudio.",
+        "Cordialidade e gentileza do Cláudio são nota 10.",
+        "Gentileza com os clientes é marca registrada do Cláudio.",
+        "Recepção acolhedora proporcionada pelo Cláudio.",
+        "Excelente comunicação com todos, Cláudio.",
+        "Cliente em primeiro lugar, Cláudio sempre atento.",
+        "Pronto para ajudar, Cláudio nos deu suporte incrível.",
+        "Paciente e educado, Cláudio encantou todos.",
+        "Atendimento atencioso e rápido do Cláudio.",
+        "Focado no cliente, Cláudio fez toda a diferença.",
+        "Excelente organização proporcionada pelo Cláudio.",
+        "Profissionalismo exemplar do Cláudio.",
+        "Cláudio oferece atendimento rápido e eficiente.",
+        "Muito atencioso, Cláudio nos fez sentir especiais.",
+        "Cláudio proporcionou uma experiência inesquecível no ambiente.",
+        "Ótimo atendimento e simpatia do Cláudio.",
+        "Cláudio garante qualidade nos produtos servidos.",
+        "Sempre sorridente e cordial, Cláudio encanta os clientes.",
+        "Atendimento impecável e personalizado do Cláudio.",
+        "Excelente serviço e muito profissional, Cláudio.",
+        "Cláudio é prestativo e sempre disponível.",
+        "Experiência inesquecível com Cláudio e sua atenção aos detalhes.",
+        "Cliente em primeiro lugar, Cláudio demonstra gentileza.",
+        "Ótima qualidade nos produtos e atendimento do Cláudio.",
+        "Cláudio nos proporcionou ambiente agradável e acolhedor.",
+        "Atendimento rápido e eficiente graças ao Cláudio.",
+        "Muito profissional e atencioso, Cláudio.",
+        "Simpatia do Cláudio fez nossa experiência incrível.",
+        "Cláudio garante serviço de qualidade e atenção ao cliente.",
+        "Atendimento personalizado do Cláudio é impecável.",
+        "Cláudio sempre sorridente e pronto para ajudar.",
+        "Excelente organização e profissionalismo do Cláudio.",
+        "Cláudio prestativo e muito eficiente no atendimento.",
+        "Nos deu muita atenção, Cláudio é excepcional.",
+        "Atendimento impecável e cordialidade do Cláudio.",
+        "Ótimo atendimento e experiência inesquecível com Cláudio.",
+        "Cláudio garante atenção aos detalhes e qualidade.",
+        "Serviço de qualidade e simpatia do Cláudio.",
+        "Cláudio proporciona atendimento rápido e muito atencioso.",
+        "Cliente em primeiro lugar com Cláudio sempre presente.",
+        "Cláudio oferece atendimento personalizado e excelente comunicação.",
+        "Prestativo e paciente, Cláudio se destacou no atendimento.",
+        "Experiência inesquecível e cordialidade do Cláudio.",
+        "Sempre disponível, Cláudio fez toda diferença.",
+        "Cláudio proporciona qualidade nos produtos e atendimento impecável.",
+        "Experiência inesquecível com Cláudio sempre sorridente.",
+        "Cláudio oferece excelente comunicação e profissionalismo exemplar.",
+        "Prestativo e muito atencioso, Cláudio fez toda diferença."
+      ];
+
+      const frase = frases[Math.floor(Math.random() * frases.length)];
+      const fraseDiv = document.getElementById("fraseGerada");
+      fraseDiv.textContent = frase;
+
+      navigator.clipboard.writeText(frase).then(() => {
+        const avisoVerde = document.getElementById("avisoVerde");
+        avisoVerde.style.opacity = 1;
+
+        // Redireciona após 3 segundos
+        setTimeout(() => {
+          window.location.href = "https://g.page/r/CSitzSrWIKTWEAE/review";
+        }, 3000);
+      });
+    }
+  </script>
+
+</body>
+</html>
